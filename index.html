@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ενορία Αγίας Τριάδος Καβουσίου Ιεράπετρας | Ι.Μ. Ιεραπύτνης & Σητείας</title>
+  <meta name="description" content="Επίσημη ιστοσελίδα της Ενορίας Αγίας Τριάδος Καβουσίου Ιεράπετρας - Ιερά Μητρόπολις Ιεραπύτνης και Σητείας. Πρόγραμμα Ιερών Ακολουθιών, Ορθόδοξο Εορτολόγιο, Ανακοινώσεις, Κατηχητικό και Μυστήρια.">
+  <style>
+    :root {
+      --crimson: #6B1D24;
+      --crimson-dark: #4A1116;
+      --gold: #C59B27;
+      --gold-light: #E8D08B;
+      --parchment: #FAF6EE;
+      --parchment-dark: #EFE6D5;
+      --ink: #2C221E;
+      --ink-muted: #5C4E46;
+      --white: #FFFFFF;
+      --fast-strict: #7B1E26;
+      --fast-oil: #9A6B1E;
+      --fast-fish: #1E5A7B;
+      --fast-free: #2D6A3E;
+      --shadow: 0 4px 18px rgba(44, 34, 30, 0.08);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--crimson); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: var(--crimson-dark);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(197, 155, 39, 0.35);
+    }
+    .top-bar a { color: var(--gold-light); font-weight: bold; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px 28px;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+    }
+    .cross-emblem {
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .diocese-title {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-style: italic;
+      color: #F3E9D2;
+      font-size: 1.05rem;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: var(--white);
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 15px;
+      gap: 8px 18px;
+    }
+    .nav-inner a {
+      color: var(--ink);
+      font-weight: bold;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-inner a:hover {
+      background-color: var(--parchment-dark);
+      color: var(--crimson);
+      text-decoration: none;
+    }
+    .btn-admin-toggle {
+      background-color: var(--crimson);
+      color: var(--white) !important;
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn-admin-toggle:hover { background-color: var(--crimson-dark); }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 30px 18px;
+    }
+
+    section { margin-bottom: 48px; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .section-header h2 {
+      color: var(--crimson);
+      font-size: 1.75rem;
+      font-weight: normal;
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .section-header p {
+      color: var(--ink-muted);
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #E2D6C1;
+      border-top: 3px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-gold { border-top-color: var(--gold); }
+
+    /* Synaxarion / Eortologio Widget */
+    .eortologio-box {
+      background: linear-gradient(to right, #FFFDF9, #F9F2E4);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .eortologio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #E5D7BE;
+    }
+    .eortologio-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-small {
+      background: var(--parchment-dark);
+      border: 1px solid #D4C3A3;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-small:hover { background: var(--gold-light); }
+    input[type="date"], input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #D4C3A3;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .eortologio-nav input[type="date"] { width: auto; padding: 5px 10px; }
+
+    .fast-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .fast-strict { background-color: var(--fast-strict); }
+    .fast-oil { background-color: var(--fast-oil); }
+    .fast-fish { background-color: var(--fast-fish); }
+    .fast-free { background-color: var(--fast-free); }
+
+    /* Schedule Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    th {
+      background-color: var(--crimson);
+      color: var(--white);
+      text-align: left;
+      padding: 13px 16px;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #EFE5D4;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background-color: #FCF9F2; }
+
+    /* News & Announcements */
+    .news-date {
+      font-size: 0.85rem;
+      color: var(--crimson);
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .news-tag {
+      display: inline-block;
+      background: var(--parchment-dark);
+      color: var(--crimson-dark);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      border: 1px solid #DFCDAE;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--gold);
+      color: var(--crimson);
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--crimson);
+      color: var(--white);
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .btn-primary {
+      background-color: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background-color: var(--crimson-dark); }
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--crimson-dark);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: bold;
+    }
+    .btn-gold:hover { background-color: #B3891E; color: var(--white); }
+
+    .alert-success {
+      background-color: #E6F4EA;
+      border: 1px solid #A8DAB5;
+      color: #1E4620;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* Admin Modal / Panel */
+    .admin-panel {
+      display: none;
+      background: var(--white);
+      border: 3px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin: 25px auto;
+      max-width: 1120px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+    .admin-panel.open { display: block; }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--parchment-dark);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .admin-tab {
+      background: var(--parchment);
+      border: 1px solid #D4C3A3;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+    .admin-tab.active {
+      background: var(--crimson);
+      color: var(--white);
+      border-color: var(--crimson);
+    }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid #E6DAC5;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: #FCF9F4;
+    }
+    .btn-danger {
+      background: #B3261E;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--crimson-dark);
+      color: #EADBC8;
+      padding: 36px 20px 24px;
+      border-top: 4px solid var(--gold);
+      margin-top: 50px;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    footer h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: normal;
+      font-size: 1.2rem;
+    }
+    footer a { color: var(--gold-light); }
+    .copyright {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.88rem;
+      color: #C9B79C;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar { justify-content: center; text-align: center; }
+      th, td { padding: 10px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div>✝ Ιερά Μητρόπολις Ιεραπύτνης &amp; Σητείας • <a href="http://www.imis.gr" target="_blank" rel="noopener">imis.gr</a></div>
+    <div>Εφημέριος: <span id="top-priest-name">π. Εμμανουήλ Φρυσαλάκης</span> | Τηλ: <a id="top-priest-phone" href="tel:+306942643017">6942 643 017</a></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <span class="cross-emblem">☦</span>
+    <div class="diocese-title">Ιερά Μητρόπολις Ιεραπύτνης και Σητείας</div>
+    <h1>Ενορία Αγίας Τριάδος Καβουσίου Ιεράπετρας</h1>
+    <p class="subtitle">«Ευλογητός ει, Χριστέ ο Θεός ημών...» — Ενοριακή Κοινότητα Καβουσίου Λασιθίου</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#eortologio">Εορτολόγιο &amp; Νηστεία</a>
+      <a href="#akolouthies">Ακολουθίες</a>
+      <a href="#anakoinoseis">Ανακοινώσεις</a>
+      <a href="#ekklisies">Εκκλησίες &amp; Ιστορία</a>
+      <a href="#katixitiko">Κατηχητικές Συνάξεις</a>
+      <a href="#mystiria">Μυστήρια &amp; Δίπτυχα</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+      <button class="btn-admin-toggle" onclick="toggleAdminPanel()">⚙ Εύκολη Ενημέρωση</button>
+    </div>
+  </nav>
+
+  <!-- ADMIN PANEL (Εύκολη Διαχείριση χωρίς κώδικα) -->
+  <div id="adminPanel" class="admin-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+      <h2 style="color:var(--crimson); font-weight:normal;">⚙ Πίνακας Εύκολης Ενημέρωσης Ενορίας</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-gold" onclick="exportUpdatedHTML()">💾 Λήψη Ενημερωμένου Αρχείου (index.html)</button>
+        <button class="btn-small" onclick="toggleAdminPanel()">✕ Κλείσιμο</button>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:15px;">
+      Οι αλλαγές αποθηκεύονται αυτόματα στον περιηγητή σας. Όταν ολοκληρώσετε τις αλλαγές, πατήστε <strong>«Λήψη Ενημερωμένου Αρχείου (index.html)»</strong> για να έχετε το έτοιμο αρχείο με ενσωματωμένα όλα τα νέα δεδομένα.
+    </p>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('tab-schedule', this)">Πρόγραμμα Ακολουθιών</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-news', this)">Ανακοινώσεις</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-churches', this)">Ναοί &amp; Εξωκλήσια</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-requests', this)">Αιτήματα Μυστηρίων &amp; Δίπτυχα</button>
+      <button class="admin-tab" onclick="switchAdminTab('tab-contact', this)">Στοιχεία Εφημερίου</button>
+    </div>
+
+    <!-- Tab 1: Schedule -->
+    <div id="tab-schedule" class="admin-section active">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Προσθήκη Νέας Ακολουθίας</h3>
+          <div class="form-group"><label>Ημέρα &amp; Ημερομηνία</label><input type="text" id="sch-day" placeholder="π.χ. Κυριακή 13 Δεκεμβρίου"></div>
+          <div class="form-group"><label>Ώρα</label><input type="text" id="sch-time" placeholder="π.χ. 07:30 - 10:15 π.μ."></div>
+          <div class="form-group"><label>Ιερά Ακολουθία</label><input type="text" id="sch-title" placeholder="π.χ. Όρθρος &amp; Θεία Λειτουργία"></div>
+          <div class="form-group"><label>Ιερός Ναός</label><input type="text" id="sch-church" value="Ι.Ν. Αγίας Τριάδος Καβουσίου"></div>
+          <button class="btn-primary" onclick="addSchedule()">+ Προσθήκη στο Πρόγραμμα</button>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Τρέχον Πρόγραμμα</h3>
+          <div id="admin-schedule-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: News -->
+    <div id="tab-news" class="admin-section">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Νέα Ανακοίνωση</h3>
+          <div class="form-group"><label>Τίτλος Ανακοίνωσης</label><input type="text" id="news-title" placeholder="π.χ. Πρόγραμμα Ιερών Ακολουθιών Χριστουγέννων"></div>
+          <div class="form-group"><label>Κατηγορία</label>
+            <select id="news-tag">
+              <option value="Ανακοινώσεις">Ανακοινώσεις</option>
+              <option value="Κατηχητικές Δράσεις">Κατηχητικές Δράσεις</option>
+              <option value="Κάτι Ψήνεται...">Κάτι Ψήνεται...</option>
+              <option value="Ιερά Μητρόπολη">Ιερά Μητρόπολη</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Ημερομηνία</label><input type="text" id="news-date" placeholder="π.χ. 7 Δεκεμβρίου 2026"></div>
+          <div class="form-group"><label>Κείμενο</label><textarea id="news-body" rows="4" placeholder="Γράψτε το κείμενο της ανακοίνωσης..."></textarea></div>
+          <button class="btn-primary" onclick="addNews()">+ Δημοσίευση Ανακοίνωσης</button>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Δημοσιευμένες Ανακοινώσεις</h3>
+          <div id="admin-news-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Churches -->
+    <div id="tab-churches" class="admin-section">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Προσθήκη Ναού / Εξωκλησίου</h3>
+          <div class="form-group"><label>Ονομασία Ναού</label><input type="text" id="ch-name" placeholder="π.χ. Ι.Ν. Αγίου Γεωργίου Καβουσίου"></div>
+          <div class="form-group"><label>Κατηγορία</label>
+            <select id="ch-cat">
+              <option value="enoriakos">Ενοριακός Ναός</option>
+              <option value="byzantine">Βυζαντινό Μνημείο</option>
+              <option value="chapel">Εξωκλήσι</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Περιγραφή &amp; Ιστορικά Στοιχεία</label><textarea id="ch-desc" rows="3" placeholder="Σύντομη περιγραφή και πανήγυρη..."></textarea></div>
+          <button class="btn-primary" onclick="addChurch()">+ Προσθήκη Ναού</button>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Κατάλογος Ναών Καβουσίου</h3>
+          <div id="admin-churches-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Requests & Diptycha -->
+    <div id="tab-requests" class="admin-section">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Αιτήματα Ραντεβού Μυστηρίων</h3>
+          <div id="admin-sacraments-list"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px; color:var(--crimson);">Δίπτυχα Μνημόνευσης (Προσκομιδή)</h3>
+          <div id="admin-diptycha-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Contact -->
+    <div id="tab-contact" class="admin-section">
+      <div style="max-width:500px;">
+        <h3 style="margin-bottom:10px; color:var(--crimson);">Ενημέρωση Στοιχείων Εφημερίου &amp; Ναού</h3>
+        <div class="form-group"><label>Εφημέριος</label><input type="text" id="cfg-priest"></div>
+        <div class="form-group"><label>Τηλέφωνο Επικοινωνίας</label><input type="text" id="cfg-phone"></div>
+        <div class="form-group"><label>Διεύθυνση / Τ.Κ.</label><input type="text" id="cfg-address"></div>
+        <div class="form-group"><label>Email Ενορίας</label><input type="email" id="cfg-email"></div>
+        <button class="btn-primary" onclick="saveContactConfig()">Αποθήκευση Στοιχείων</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- 1. ΑΥΤΟΜΑΤΟ ΟΡΘΟΔΟΞΟ ΕΟΡΤΟΛΟΓΙΟ & ΝΗΣΤΕΙΑ ΗΜΕΡΑΣ -->
+    <section id="eortologio">
+      <div class="section-header">
+        <h2>☦ Ορθόδοξο Εορτολόγιο &amp; Νηστεία Ημέρας</h2>
+        <p>Αυτόματος υπολογισμός εορτών, αγίων και τυπικού νηστείας της Εκκλησίας μας</p>
+      </div>
+
+      <div class="eortologio-box">
+        <div class="eortologio-controls">
+          <div>
+            <strong id="eortologio-date-label" style="font-size:1.15rem; color:var(--crimson);"></strong>
+          </div>
+          <div class="eortologio-nav">
+            <button class="btn-small" onclick="shiftEortologioDate(-1)">◀ Προηγούμενη</button>
+            <button class="btn-small" onclick="resetEortologioDate()">Σήμερα</button>
+            <button class="btn-small" onclick="shiftEortologioDate(1)">Επόμενη ▶</button>
+            <input type="date" id="eortologio-picker" onchange="pickEortologioDate(this.value)">
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div style="font-size:0.9rem; color:var(--ink-muted); text-transform:uppercase; letter-spacing:1px;">Εορταζόμενοι Άγιοι &amp; Εορτές</div>
+            <h3 id="eortologio-saints" style="color:var(--crimson-dark); font-size:1.3rem; margin:6px 0 10px;"></h3>
+            <p id="eortologio-note" style="color:var(--ink-muted); font-size:0.95rem;"></p>
+          </div>
+          <div style="background:var(--white); padding:16px; border-radius:8px; border:1px solid #E4D6BE;">
+            <div style="font-size:0.9rem; color:var(--ink-muted); text-transform:uppercase; letter-spacing:1px;">Κατάλυσις &amp; Νηστεία</div>
+            <div id="eortologio-fast-badge" class="fast-badge"></div>
+            <p id="eortologio-fast-desc" style="margin-top:10px; font-size:0.93rem; color:var(--ink);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ΠΡΟΓΡΑΜΜΑ ΙΕΡΩΝ ΑΚΟΛΟΥΘΙΩΝ -->
+    <section id="akolouthies">
+      <div class="section-header">
+        <h2>🕯 Πρόγραμμα Ιερών Ακολουθιών</h2>
+        <p>Εβδομαδιαίο πρόγραμμα Λατρευτικών Συνάξεων της Ενορίας Αγίας Τριάδος Καβουσίου</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ημέρα &amp; Ημερομηνία</th>
+              <th>Ώρα</th>
+              <th>Ιερά Ακολουθία</th>
+              <th>Ιερός Ναός</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ΑΝΑΚΟΙΝΩΣΕΙΣ & ΤΕΛΕΥΤΑΙΑ ΝΕΑ -->
+    <section id="anakoinoseis">
+      <div class="section-header">
+        <h2>📜 Ανακοινώσεις &amp; Ενοριακά Νέα</h2>
+        <p>Ενημερώσεις, ποιμαντικά μηνύματα και ενοριακές δράσεις</p>
+      </div>
+      <div id="news-grid" class="grid-2"></div>
+    </section>
+
+    <!-- 4. ΕΚΚΛΗΣΙΕΣ & ΙΣΤΟΡΙΚΑ ΣΤΟΙΧΕΙΑ ΚΑΒΟΥΣΙΟΥ -->
+    <section id="ekklisies">
+      <div class="section-header">
+        <h2>⛪ Εκκλησίες &amp; Ιστορικά Εξωκλήσια Καβουσίου</h2>
+        <p>Ο κεντρικός Ενοριακός Ναός της Αγίας Τριάδος και τα βυζαντινά μνημεία της περιοχής μας</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterChurches('all', this)">Όλοι οι Ναοί</button>
+        <button class="filter-btn" onclick="filterChurches('enoriakos', this)">Ενοριακός Ναός</button>
+        <button class="filter-btn" onclick="filterChurches('byzantine', this)">Βυζαντινά Μνημεία</button>
+        <button class="filter-btn" onclick="filterChurches('chapel', this)">Εξωκλήσια</button>
+      </div>
+
+      <div id="churches-grid" class="grid-2"></div>
+    </section>
+
+    <!-- 5. ΚΑΤΗΧΗΤΙΚΕΣ ΣΥΝΑΞΕΙΣ -->
+    <section id="katixitiko">
+      <div class="section-header">
+        <h2>📖 Κατηχητικές Συνάξεις &amp; Νεότητα</h2>
+        <p>Η ζωντανή κατηχητική και πνευματική κίνηση της Ενορίας μας (2025–2026)</p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:8px;">Το Κατηχητικό μας</h3>
+          <p>Εβδομαδιαίες συναντήσεις για παιδιά Δημοτικού, Γυμνασίου και Λυκείου με γνωριμία της Ορθόδοξης πίστης, της Αγίας Γραφής και της λειτουργικής ζωής.</p>
+        </div>
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:8px;">Σύναξη Ενοριτών</h3>
+          <p>Κύκλος μελέτης Αγίας Γραφής, πατερικών κειμένων και πνευματικού διαλόγου για ενήλικες, γονείς και νέους της ενορίας μας.</p>
+        </div>
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:8px;">Παιχνίδια &amp; Δράσεις για Όλους</h3>
+          <p>Εκδρομές, δημιουργικά εργαστήρια, εορταστικές εκδηλώσεις και ομαδικά παιχνίδια που ενώνουν τα παιδιά και τις οικογένειες του Καβουσίου.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ΜΥΣΤΗΡΙΑ & ΔΙΠΤΥΧΑ ΜΝΗΜΟΝΕΥΣΗΣ -->
+    <section id="mystiria">
+      <div class="section-header">
+        <h2>🕊 Αίτημα Ραντεβού Μυστηρίων &amp; Δίπτυχα Ονομάτων</h2>
+        <p>Επικοινωνήστε ηλεκτρονικά με τον Εφημέριο για ιεροπραξίες ή αποστείλετε ονόματα για την Ιερά Προσκομιδή</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Φόρμα Αιτήματος Μυστηρίων -->
+        <div class="card">
+          <h3 style="color:var(--crimson); margin-bottom:12px;">📅 Αίτημα Ραντεβού για Μυστήριο / Ιεροπραξία</h3>
+          <form onsubmit="submitSacrament(event)">
+            <div class="form-group">
+              <label>Είδος Μυστηρίου ή Ιεροπραξίας</label>
+              <select id="sac-type" required>
+                <option value="Βάπτιση">Ιερό Μυστήριο Βαπτίσεως</option>
+                <option value="Γάμος">Ιερό Μυστήριο Γάμου</option>
+                <option value="Μνημόσυνο">Ιερό Μνημόσυνο (40ήμερο / Ετήσιο)</option>
+                <option value="Ιερό Ευχέλαιο">Ιερό Ευχέλαιο (κατ' οίκον ή στον Ναό)</option>
+                <option value="Αγιασμός">Αγιασμός Οικίας / Επιχείρησης</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Επιθυμητός Ναός</label>
+              <select id="sac-church">
+                <option value="Ι.Ν. Αγίας Τριάδος Καβουσίου">Ι.Ν. Αγίας Τριάδος Καβουσίου</option>
+                <option value="Βυζαντινός Ναός Αγίου Γεωργίου">Βυζαντινός Ναός Αγίου Γεωργίου</option>
+                <option value="Βυζαντινός Ναός Αγίων Αποστόλων">Βυζαντινός Ναός Αγίων Αποστόλων</option>
+                <option value="Εξωκλήσι Περιοχής Καβουσίου">Άλλο Εξωκλήσι Καβουσίου</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label>Επιθυμητή Ημερομηνία</label>
+                <input type="date" id="sac-date" required>
+              </div>
+              <div class="form-group">
+                <label>Ενδεικτική Ώρα</label>
+                <input type="text" id="sac-time" placeholder="π.χ. 11:00 π.μ. ή 18:30 μ.μ.">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Ονοματεπώνυμο Ενδιαφερομένου</label>
+              <input type="text" id="sac-name" required placeholder="Ονοματεπώνυμο">
+            </div>
+            <div class="form-group">
+              <label>Τηλέφωνο Επικοινωνίας</label>
+              <input type="tel" id="sac-phone" required placeholder="π.χ. 69XXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label>Σημειώσεις (προαιρετικό)</label>
+              <textarea id="sac-notes" rows="2" placeholder="Λεπτομέρειες για το μυστήριο ή το μνημόσυνο..."></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="submit" class="btn-primary">Καταχώρηση Αιτήματος</button>
+              <button type="button" class="btn-gold" onclick="sendSacramentSMS()">📱 Αποστολή μέσω SMS στον Ιερέα</button>
+            </div>
+            <div id="sac-success" class="alert-success">
+              Το αίτημά σας καταχωρήθηκε επιτυχώς! Ο π. Εμμανουήλ Φρυσαλάκης θα επικοινωνήσει μαζί σας για την επιβεβαίωση.
+            </div>
+          </form>
+        </div>
+
+        <!-- Φόρμα Διπτύχων Ονομάτων -->
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:12px;">🕯 Δίπτυχο Μνημόνευσης (Υπέρ Υγείας &amp; Αναπαύσεως)</h3>
+          <p style="font-size:0.92rem; color:var(--ink-muted); margin-bottom:14px;">
+            Καταχωρήστε βαπτιστικά ονόματα οικείων σας προσώπων για να μνημονευθούν στην Ιερά Προσκομιδή κατά τη Θεία Λειτουργία.
+          </p>
+          <form onsubmit="submitDiptychon(event)">
+            <div class="form-group">
+              <label>Υπέρ Υγείας (Ζώντων — βαπτιστικά ονόματα)</label>
+              <textarea id="dip-living" rows="3" placeholder="π.χ. Εμμανουήλ, Μαρίας, Γεωργίου, Ελένης..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Υπέρ Αναπαύσεως (Κεκοιμημένων — βαπτιστικά ονόματα)</label>
+              <textarea id="dip-departed" rows="3" placeholder="π.χ. Ιωάννου, Αικατερίνης, Νικολάου..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Αποστολή στην Προσκομιδή</button>
+            <div id="dip-success" class="alert-success">
+              Τα ονόματα καταχωρήθηκαν στο Δίπτυχο της Ενορίας. Ο Θεός να χαρίζει υγεία και ανάπαυση!
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ΕΠΙΚΟΙΝΩΝΙΑ -->
+    <section id="epikoinonia">
+      <div class="section-header">
+        <h2>📞 Επικοινωνία &amp; Πρόσβαση</h2>
+        <p>Είμαστε στη διάθεσή σας για κάθε πνευματική και ενοριακή ανάγκη</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:var(--crimson); margin-bottom:12px;">Στοιχεία Ενορίας Αγίας Τριάδος</h3>
+          <p style="margin-bottom:8px;"><strong>Ιερά Μητρόπολις:</strong> Ιεραπύτνης και Σητείας (<a href="http://www.imis.gr" target="_blank" rel="noopener">www.imis.gr</a>)</p>
+          <p style="margin-bottom:8px;"><strong>Εφημέριος:</strong> <span id="contact-priest">π. Εμμανουήλ Φρυσαλάκης</span></p>
+          <p style="margin-bottom:8px;"><strong>Τηλέφωνο Ιερέα:</strong> <a id="contact-phone" href="tel:+306942643017" style="font-weight:bold; font-size:1.1rem;">6942 643 017</a></p>
+          <p style="margin-bottom:8px;"><strong>Τοποθεσία:</strong> <span id="contact-address">Καβούσι Ιεράπετρας, Τ.Κ. 722 00, Ν. Λασιθίου, Κρήτη</span></p>
+          <p style="margin-bottom:8px;"><strong>Email:</strong> <span id="contact-email">enoria.kavousi@gmail.com</span></p>
+        </div>
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:12px;">Πρόσβαση στο Καβούσι Ιεράπετρας</h3>
+          <p style="margin-bottom:14px;">Το Καβούσι βρίσκεται στον βόρειο οδικό άξονα Λασιθίου (Ε.Ο. Αγίου Νικολάου – Σητείας), περίπου 19 χλμ. βόρεια της Ιεράπετρας και 26 χλμ. ανατολικά του Αγίου Νικολάου.</p>
+          <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Kavousi+Ierapetra+Crete" target="_blank" rel="noopener">📍 Άνοιγμα στους Χάρτες Google</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>Ενορία Αγίας Τριάδος Καβουσίου</h3>
+        <p>Ιερά Μητρόπολις Ιεραπύτνης και Σητείας.<br>Ποιμενάρχης: Σεβ. Μητροπολίτης κ. Κύριλλος.</p>
+      </div>
+      <div>
+        <h3>Γρήγορη Πλοήγηση</h3>
+        <p>
+          <a href="#eortologio">Ορθόδοξο Εορτολόγιο</a> •
+          <a href="#akolouthies">Ακολουθίες</a> •
+          <a href="#anakoinoseis">Ανακοινώσεις</a> •
+          <a href="#mystiria">Μυστήρια</a>
+        </p>
+      </div>
+      <div>
+        <h3>Επικοινωνία</h3>
+        <p>Εφημέριος: <span id="footer-priest">π. Εμμανουήλ Φρυσαλάκης</span><br>
+        Τηλ: <a id="footer-phone" href="tel:+306942643017">6942 643 017</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Ενορία Αγίας Τριάδος Καβουσίου Ιεράπετρας • Όλα τα δικαιώματα διατηρούνται.
+    </div>
+  </footer>
+
+  <!-- INITIAL DATA BLOCK (Ανανεώνεται αυτόματα κατά τη λήψη αρχείου HTML) -->
+  <script id="parish-data-seed" type="application/json">
+  {
+    "contact": {
+      "priest": "π. Εμμανουήλ Φρυσαλάκης",
+      "phone": "6942 643 017",
+      "address": "Καβούσι Ιεράπετρας, Τ.Κ. 722 00, Ν. Λασιθίου, Κρήτη",
+      "email": "enoria.kavousi@gmail.com"
+    },
+    "schedule": [
+      { "day": "Κυριακή", "time": "07:30 - 10:15 π.μ.", "title": "Όρθρος και Αρχιερατική / Ενοριακή Θεία Λειτουργία", "church": "Ι.Ν. Αγίας Τριάδος Καβουσίου" },
+      { "day": "Τετάρτη", "time": "17:00 μ.μ.", "title": "Ιερά Παράκλησις εις την Υπεραγίαν Θεοτόκον", "church": "Ι.Ν. Αγίας Τριάδος Καβουσίου" },
+      { "day": "Σάββατο", "time": "17:30 μ.μ.", "title": "Μέγας Αναστάσιμος Εσπερινός", "church": "Ι.Ν. Αγίας Τριάδος Καβουσίου" },
+      { "day": "Σάββατο (Πρωί)", "time": "10:30 π.μ.", "title": "Κατηχητικές Συνάξεις Νεότητος", "church": "Ενοριακό Πνευματικό Κέντρο" }
+    ],
+    "news": [
+      {
+        "title": "Μήνυμα του Σεβ. Μητροπολίτου Ιεραπύτνης και Σητείας κ. Κυρίλλου για το έτος 2026",
+        "tag": "Ιερά Μητρόπολη",
+        "date": "2026",
+        "body": "Πατρικές ευχές και ευλογίες του Σεβασμιωτάτου Μητροπολίτου μας κ. Κυρίλλου προς τους ευσεβείς χριστιανούς της Ενορίας Αγίας Τριάδος Καβουσίου για υγεία, ειρήνη και πνευματική καρποφορία."
+      },
+      {
+        "title": "Κατηχητικές Δράσεις & Συνάξεις 2025–2026",
+        "tag": "Κατηχητικές Δράσεις",
+        "date": "2025–2026",
+        "body": "Ξεκίνησαν οι εβδομαδιαίες συναντήσεις του Κατηχητικού Σχολείου, οι Συνάξεις Ενοριτών καθώς και οι δημιουργικές δραστηριότητες «Παιχνίδια για όλους» για τα παιδιά και τις οικογένειες του χωριού μας."
+      },
+      {
+        "title": "Ενοριακή Δράση «Κάτι Ψήνεται...»",
+        "tag": "Κάτι Ψήνεται...",
+        "date": "Ενοριακή Κίνηση",
+        "body": "Μια όμορφη πρωτοβουλία φιλοξενίας, εθελοντισμού και ενοριακής αλληλεγγύης που φέρνει κοντά μικρούς και μεγάλους στην αυλή της Ενορίας μας."
+      },
+      {
+        "title": "Λειτουργικό Πρόγραμμα Εορτών & Τεσσαρακοστής",
+        "tag": "Ανακοινώσεις",
+        "date": "Επίκαιρο",
+        "body": "Ανακοινώνεται το πρόγραμμα των ιερών ακολουθιών, των εξομολογήσεων και των θείων λειτουργιών της περιόδου. Παρακαλούνται οι ενορίτες να προσκομίζουν εγκαίρως τα δίπτυχα ονομάτων."
+      }
+    ],
+    "churches": [
+      {
+        "name": "Ιερός Ενοριακός Ναός Αγίας Τριάδος",
+        "cat": "enoriakos",
+        "desc": "Ο κεντρικός ενοριακός ναός του Καβουσίου, πνευματικό κέντρο της τοπικής κοινωνίας. Πανηγυρίζει μεγαλοπρεπώς τη Δευτέρα του Αγίου Πνεύματος."
+      },
+      {
+        "name": "Βυζαντινός Ναός Αγίου Γεωργίου",
+        "cat": "byzantine",
+        "desc": "Ιστορικός τοιχογραφημένος βυζαντινός ναός στο Καβούσι με σημαντικές αγιογραφίες της βενετοκρατίας. Πανηγυρίζει στις 23 Απριλίου."
+      },
+      {
+        "name": "Βυζαντινός Ναός Αγίων Αποστόλων",
+        "cat": "byzantine",
+        "desc": "Αξιόλογο βυζαντινό μνημείο του οικισμού με διασωζόμενο τοιχογραφικό διάκοσμο. Πανηγυρίζει στις 30 Ιουνίου."
+      },
+      {
+        "name": "Ιερά Εξωκλήσια Περιοχής Καβουσίου",
+        "cat": "chapel",
+        "desc": "Δεκάδες γραφικά εξωκλήσια (Αγίου Αντωνίου, Τιμίου Σταυρού, Παναγίας κ.ά.) κοσμούν τους ελαιώνες και τις πλαγιές γύρω από το Καβούσι."
+      }
+    ],
+    "sacraments": [],
+    "diptycha": []
+  }
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'enoria_kavousiou_data_v1';
+    let parishData = null;
+    let currentChurchFilter = 'all';
+    let currentEortologioDate = new Date();
+
+    function loadParishData() {
+      const seedEl = document.getElementById('parish-data-seed');
+      const seedData = JSON.parse(seedEl.textContent);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          parishData = JSON.parse(saved);
+          // Ensure all arrays exist
+          parishData.contact = parishData.contact || seedData.contact;
+          parishData.schedule = parishData.schedule || seedData.schedule;
+          parishData.news = parishData.news || seedData.news;
+          parishData.churches = parishData.churches || seedData.churches;
+          parishData.sacraments = parishData.sacraments || [];
+          parishData.diptycha = parishData.diptycha || [];
+          return;
+        }
+      } catch (e) {}
+      parishData = seedData;
+    }
+
+    function saveParishData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parishData));
+      } catch (e) {}
+      renderAll();
+    }
+
+    // --- ΟΡΘΟΔΟΞΟ ΕΟΡΤΟΛΟΓΙΟ & ΥΠΟΛΟΓΙΣΜΟΣ ΠΑΣΧΑ ---
+    function getOrthodoxEaster(year) {
+      const a = year % 4;
+      const b = year % 7;
+      const c = year % 19;
+      const d = (19 * c + 15) % 30;
+      const e = (2 * a + 4 * b - d + 34) % 7;
+      const month = Math.floor((d + e + 114) / 31);
+      const day = ((d + e + 114) % 31) + 1;
+      // Julian date converted to Gregorian (+13 days for 1900-2099)
+      const julian = new Date(year, month - 1, day);
+      julian.setDate(julian.getDate() + 13);
+      return julian;
+    }
+
+    const FIXED_FEASTS = {
+      "1-1": { name: "Περιτομή του Ιησού Χριστού • Αγίου Βασιλείου του Μεγάλου", major: true },
+      "1-6": { name: "ΤΑ ΑΓΙΑ ΘΕΟΦΑΝΕΙΑ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ", major: true },
+      "1-7": { name: "Σύναξις του Αγίου Ιωάννου του Προδρόμου", major: true },
+      "1-17": { name: "Αγίου Αντωνίου του Μεγάλου", major: false },
+      "1-18": { name: "Αγίων Αθανασίου και Κυρίλλου Πατριαρχών Αλεξανδρείας", major: false },
+      "1-25": { name: "Αγίου Γρηγορίου του Θεολόγου", major: false },
+      "1-30": { name: "Των Τριών Ιεραρχών (Βασιλείου, Γρηγορίου & Ιωάννου)", major: true },
+      "2-2": { name: "Η ΥΠΑΠΑΝΤΗ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ", major: true },
+      "2-10": { name: "Αγίου Χαραλάμπους του Ιερομάρτυρος", major: false },
+      "3-25": { name: "Ο ΕΥΑΓΓΕΛΙΣΜΟΣ ΤΗΣ ΥΠΕΡΑΓΙΑΣ ΘΕΟΤΟΚΟΥ", major: true },
+      "4-23": { name: "Αγίου Μεγαλομάρτυρος Γεωργίου του Τροπαιοφόρου (Πανήγυρις Ναού Καβουσίου)", major: true },
+      "5-21": { name: "Αγίων Μεγάλων Βασιλέων & Ισαποστόλων Κωνσταντίνου και Ελένης", major: true },
+      "6-24": { name: "Το Γενέσιον του Τιμίου Προδρόμου", major: false },
+      "6-29": { name: "Αγίων Πρωτοκορυφαίων Αποστόλων Πέτρου και Παύλου", major: true },
+      "6-30": { name: "Σύναξις των Αγίων Δώδεκα Αποστόλων (Πανήγυρις Ναού Καβουσίου)", major: true },
+      "7-17": { name: "Αγίας Μεγαλομάρτυρος Μαρίνης", major: false },
+      "7-20": { name: "Του Προφήτου Ηλιού του Θεσβίτου", major: false },
+      "7-26": { name: "Αγίας Οσιομάρτυρος Παρασκευής", major: false },
+      "7-27": { name: "Αγίου Μεγαλομάρτυρος Παντελεήμονος του Ιαματικού", major: false },
+      "8-6": { name: "Η ΜΕΤΑΜΟΡΦΩΣΙΣ ΤΟΥ ΣΩΤΗΡΟΣ ΧΡΙΣΤΟΥ", major: true },
+      "8-15": { name: "Η ΚΟΙΜΗΣΙΣ ΤΗΣ ΥΠΕΡΑΓΙΑΣ ΘΕΟΤΟΚΟΥ", major: true },
+      "8-29": { name: "Η Αποτομή της Τιμίας Κεφαλής του Αγίου Ιωάννου του Προδρόμου", major: true, strictFast: true },
+      "9-8": { name: "Το Γενέσιον της Υπεραγίας Θεοτόκου", major: true },
+      "9-14": { name: "Η ΥΨΩΣΙΣ ΤΟΥ ΤΙΜΙΟΥ ΚΑΙ ΖΩΟΠΟΙΟΥ ΣΤΑΥΡΟΥ", major: true, strictFast: true },
+      "10-26": { name: "Αγίου Μεγαλομάρτυρος Δημητρίου του Μυροβλύτου", major: true },
+      "11-8": { name: "Σύναξις των Παμμεγίστων Ταξιαρχών Μιχαήλ και Γαβριήλ", major: true },
+      "11-13": { name: "Αγίου Ιωάννου του Χρυσοστόμου", major: false },
+      "11-21": { name: "ΤΑ ΕΙΣΟΔΙΑ ΤΗΣ ΥΠΕΡΑΓΙΑΣ ΘΕΟΤΟΚΟΥ", major: true },
+      "11-30": { name: "Αγίου Αποστόλου Ανδρέου του Πρωτοκλήτου", major: false },
+      "12-4": { name: "Αγίας Μεγαλομάρτυρος Βαρβάρας • Αγίου Ιωάννου Δαμασκηνού", major: false },
+      "12-5": { name: "Αγίου Σάββα του Ηγιασμένου", major: false },
+      "12-6": { name: "Αγίου Νικολάου Αρχιεπισκόπου Μύρων της Λυκίας", major: true },
+      "12-12": { name: "Αγίου Σπυρίδωνος Επισκόπου Τριμυθούντος", major: true },
+      "12-15": { name: "Αγίου Ιερομάρτυρος Ελευθερίου", major: false },
+      "12-25": { name: "Η ΚΑΤΑ ΣΑΡΚΑ ΓΕΝΝΗΣΙΣ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ", major: true },
+      "12-26": { name: "Η Σύναξις της Υπεραγίας Θεοτόκου", major: true },
+      "12-27": { name: "Αγίου Πρωτομάρτυρος & Αρχιδιακόνου Στεφάνου", major: false }
+    };
+
+    function getEortologioInfo(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      const dow = dateObj.getDay(); // 0=Κυρ, 3=Τετ, 5=Παρ
+
+      const easter = getOrthodoxEaster(y);
+      const cleanDate = new Date(y, m - 1, d);
+      const diffDays = Math.round((cleanDate - easter) / (1000 * 60 * 60 * 24));
+
+      let movableName = "";
+      if (diffDays === -48) movableName = "Καθαρά Δευτέρα (Έναρξις Αγίας & Μεγάλης Τεσσαρακοστής)";
+      else if (diffDays === -8) movableName = "Σάββατον του Αγίου και Δικαίου Λαζάρου";
+      else if (diffDays === -7) movableName = "ΚΥΡΙΑΚΗ ΤΩΝ ΒΑΪΩΝ";
+      else if (diffDays >= -6 && diffDays <= -2) {
+        const holyDays = { "-6": "Αγία & Μεγάλη Δευτέρα", "-5": "Αγία & Μεγάλη Τρίτη", "-4": "Αγία & Μεγάλη Τετάρτη", "-3": "Αγία & Μεγάλη Πέμπτη", "-2": "Αγία & Μεγάλη Παρασκευή" };
+        movableName = holyDays[String(diffDays)];
+      } else if (diffDays === -1) movableName = "Άγιον και Μέγα Σάββατον";
+      else if (diffDays === 0) movableName = "Η ΑΓΙΑ ΚΑΙ ΜΕΓΑΛΗ ΚΥΡΙΑΚΗ ΤΟΥ ΠΑΣΧΑ — ΧΡΙΣΤΟΣ ΑΝΕΣΤΗ!";
+      else if (diffDays === 39) movableName = "Η ΑΝΑΛΗΨΙΣ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ";
+      else if (diffDays === 49) movableName = "ΚΥΡΙΑΚΗ ΤΗΣ ΠΕΝΤΗΚΟΣΤΗΣ";
+      else if (diffDays === 50) movableName = "ΤΟΥ ΑΓΙΟΥ ΠΝΕΥΜΑΤΟΣ (Μεγάλη Πανήγυρις Ενοριακού Ναού Αγίας Τριάδος Καβουσίου)";
+
+      const key = `${m}-${d}`;
+      const fixed = FIXED_FEASTS[key];
+
+      let saintsText = [];
+      if (movableName) saintsText.push(movableName);
+      if (fixed) saintsText.push(fixed.name);
+      if (saintsText.length === 0) {
+        saintsText.push("Μνήμη των Αγίων της ημέρας κατά το Συναξάριον της Εκκλησίας");
+      }
+
+      // Υπολογισμός Νηστείας
+      let fastLabel = "Κατάλυσις εις πάντα";
+      let fastClass = "fast-free";
+      let fastDesc = "Δεν προβλέπεται νηστεία. Επιτρέπεται η κατάλυση όλων των τροφών.";
+
+      // Διακαινήσιμος Εβδομάδα & Εβδομάδα Πεντηκοστής & Δωδεκαήμερο (25 Δεκ - 4 Ιαν)
+      const isBrightWeek = diffDays >= 0 && diffDays <= 6;
+      const isPentecostWeek = diffDays >= 49 && diffDays <= 55;
+      const isDodekaimero = (m === 12 && d >= 25) || (m === 1 && d <= 4);
+
+      if (isBrightWeek || isPentecostWeek || isDodekaimero) {
+        fastLabel = "Κατάλυσις εις πάντα (Εορταστική Περίοδος)";
+        fastClass = "fast-free";
+        fastDesc = "Λόγω της χαρμόσυνης εορταστικής περιόδου, καταλύονται όλες οι τροφές ακόμη και Τετάρτη και Παρασκευή.";
+      } else if (diffDays >= -48 && diffDays <= -1) {
+        // Μεγάλη Τεσσαρακοστή & Μεγάλη Εβδομάδα
+        if (diffDays === -7 || (m === 3 && d === 25)) {
+          fastLabel = "Κατάλυσις ιχθύος, οίνου & ελαίου";
+          fastClass = "fast-fish";
+          fastDesc = "Μεγάλη Δεσποτική/Θεομητορική Εορτή εντός της Τεσσαρακοστής: επιτρέπεται ψάρι, λάδι και κρασί.";
+        } else if (dow === 0 || dow === 6) {
+          fastLabel = "Κατάλυσις οίνου και ελαίου";
+          fastClass = "fast-oil";
+          fastDesc = "Σαββατοκύριακο της Αγίας και Μεγάλης Τεσσαρακοστής: επιτρέπεται λάδι και κρασί.";
+        } else {
+          fastLabel = "Αυστηρά Νηστεία (Άνευ ελαίου)";
+          fastClass = "fast-strict";
+          fastDesc = "Ημέρα Μεγάλης Τεσσαρακοστής: νηστεία από κρέας, γαλακτοκομικά, ψάρι, λάδι και κρασί.";
+        }
+      } else if ((m === 8 && d >= 1 && d <= 14)) {
+        // Δεκαπενταύγουστος
+        if (m === 8 && d === 6) {
+          fastLabel = "Κατάλυσις ιχθύος, οίνου & ελαίου";
+          fastClass = "fast-fish";
+          fastDesc = "Εορτή της Μεταμορφώσεως του Σωτήρος: καταλύεται ψάρι, λάδι και κρασί.";
+        } else if (dow === 0 || dow === 6) {
+          fastLabel = "Κατάλυσις οίνου και ελαίου";
+          fastClass = "fast-oil";
+          fastDesc = "Σαββατοκύριακο νηστείας Δεκαπενταυγούστου: επιτρέπεται λάδι και κρασί.";
+        } else {
+          fastLabel = "Νηστεία Δεκαπενταυγούστου (Άνευ ελαίου)";
+          fastClass = "fast-strict";
+          fastDesc = "Νηστεία προς τιμήν της Υπεραγίας Θεοτόκου (1–14 Αυγούστου).";
+        }
+      } else if ((m === 11 && d >= 15) || (m === 12 && d <= 24)) {
+        // Νηστεία Χριστουγέννων (Σαρανταήμερο)
+        if ((m === 11 && d === 21) || (m === 12 && d === 6) || ((dow === 0 || dow === 6) && d <= 17 && m === 12) || (m === 11 && (dow === 0 || dow === 6))) {
+          fastLabel = "Κατάλυσις ιχθύος, οίνου & ελαίου";
+          fastClass = "fast-fish";
+          fastDesc = "Νηστεία Χριστουγέννων: επιτρέπεται ψάρι, λάδι και κρασί (έως 17 Δεκεμβρίου τα Σαββατοκύριακα & μεγάλες εορτές).";
+        } else if (dow === 0 || dow === 6) {
+          fastLabel = "Κατάλυσις οίνου και ελαίου";
+          fastClass = "fast-oil";
+          fastDesc = "Νηστεία Χριστουγέννων (18–24 Δεκεμβρίου): επιτρέπεται λάδι και κρασί.";
+        } else {
+          fastLabel = "Νηστεία Χριστουγέννων (Άνευ ελαίου)";
+          fastClass = "fast-strict";
+          fastDesc = "Τεσσαρακονθήμερος νηστεία προ της Γεννήσεως του Χριστού: αποχή από κρέας, γαλακτοκομικά και ψάρι.";
+        }
+      } else if ((fixed && fixed.strictFast) || (m === 1 && d === 5)) {
+        fastLabel = "Αυστηρά Νηστεία (Άνευ ελαίου)";
+        fastClass = "fast-strict";
+        fastDesc = "Ημέρα αυστηρής νηστείας της Εκκλησίας (Παραμονή Θεοφανείων / Αποτομή Προδρόμου / Ύψωση Τιμίου Σταυρού).";
+      } else if (dow === 3 || dow === 5) {
+        if (fixed && fixed.major) {
+          fastLabel = "Κατάλυσις ιχθύος, οίνου & ελαίου";
+          fastClass = "fast-fish";
+          fastDesc = "Τετάρτη ή Παρασκευή με μεγάλη εορτή Αγίου: επιτρέπεται ψάρι, λάδι και κρασί.";
+        } else {
+          fastLabel = "Νηστεία Τετάρτης / Παρασκευής";
+          fastClass = "fast-strict";
+          fastDesc = "Τακτική εβδομαδιαία νηστεία (αποχή από κρέας, γαλακτοκομικά, ψάρι και λάδι).";
+        }
+      }
+
+      return {
+        saints: saintsText.join(" • "),
+        fastLabel,
+        fastClass,
+        fastDesc
+      };
+    }
+
+    function renderEortologio() {
+      const daysGr = ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"];
+      const monthsGr = ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"];
+
+      const d = currentEortologioDate;
+      const formatted = `${daysGr[d.getDay()]}, ${d.getDate()} ${monthsGr[d.getMonth()]} ${d.getFullYear()}`;
+      document.getElementById('eortologio-date-label').textContent = formatted;
+
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      document.getElementById('eortologio-picker').value = iso;
+
+      const info = getEortologioInfo(d);
+      document.getElementById('eortologio-saints').textContent = info.saints;
+      document.getElementById('eortologio-note').textContent = "Η Ενορία Αγίας Τριάδος Καβουσίου εύχεται έτη πολλά, ευλογημένα και θεάρεστα στους εορτάζοντες και τις εορτάζουσες!";
+      const badge = document.getElementById('eortologio-fast-badge');
+      badge.textContent = info.fastLabel;
+      badge.className = `fast-badge ${info.fastClass}`;
+      document.getElementById('eortologio-fast-desc').textContent = info.fastDesc;
+    }
+
+    function shiftEortologioDate(delta) {
+      currentEortologioDate.setDate(currentEortologioDate.getDate() + delta);
+      renderEortologio();
+    }
+    function resetEortologioDate() {
+      currentEortologioDate = new Date();
+      renderEortologio();
+    }
+    function pickEortologioDate(val) {
+      if (!val) return;
+      const parts = val.split('-');
+      currentEortologioDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      renderEortologio();
+    }
+
+    // --- RENDER FUNCTIONS ---
+    function renderAll() {
+      // Contact
+      const c = parishData.contact;
+      const cleanTel = c.phone.replace(/\s+/g, '');
+      document.getElementById('top-priest-name').textContent = c.priest;
+      document.getElementById('top-priest-phone').textContent = c.phone;
+      document.getElementById('top-priest-phone').href = `tel:+30${cleanTel}`;
+
+      document.getElementById('contact-priest').textContent = c.priest;
+      document.getElementById('contact-phone').textContent = c.phone;
+      document.getElementById('contact-phone').href = `tel:+30${cleanTel}`;
+      document.getElementById('contact-address').textContent = c.address;
+      document.getElementById('contact-email').textContent = c.email;
+
+      document.getElementById('footer-priest').textContent = c.priest;
+      document.getElementById('footer-phone').textContent = c.phone;
+      document.getElementById('footer-phone').href = `tel:+30${cleanTel}`;
+
+      document.getElementById('cfg-priest').value = c.priest;
+      document.getElementById('cfg-phone').value = c.phone;
+      document.getElementById('cfg-address').value = c.address;
+      document.getElementById('cfg-email').value = c.email;
+
+      // Schedule
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = parishData.schedule.map(s => `
+        <tr>
+          <td><strong>${escapeHtml(s.day)}</strong></td>
+          <td>${escapeHtml(s.time)}</td>
+          <td>${escapeHtml(s.title)}</td>
+          <td>${escapeHtml(s.church)}</td>
+        </tr>
+      `).join('');
+
+      // News
+      const newsGrid = document.getElementById('news-grid');
+      newsGrid.innerHTML = parishData.news.map(n => `
+        <article class="card">
+          <span class="news-tag">${escapeHtml(n.tag)}</span>
+          <span class="news-date">📅 ${escapeHtml(n.date)}</span>
+          <h3 style="color:var(--crimson); margin-bottom:8px;">${escapeHtml(n.title)}</h3>
+          <p>${escapeHtml(n.body)}</p>
+        </article>
+      `).join('');
+
+      // Churches
+      const churchesGrid = document.getElementById('churches-grid');
+      const filtered = currentChurchFilter === 'all'
+        ? parishData.churches
+        : parishData.churches.filter(ch => ch.cat === currentChurchFilter);
+      churchesGrid.innerHTML = filtered.map(ch => `
+        <div class="card card-gold">
+          <h3 style="color:var(--crimson); margin-bottom:8px;">⛪ ${escapeHtml(ch.name)}</h3>
+          <p>${escapeHtml(ch.desc)}</p>
+        </div>
+      `).join('');
+
+      renderAdminLists();
+    }
+
+    function renderAdminLists() {
+      document.getElementById('admin-schedule-list').innerHTML = parishData.schedule.map((s, i) => `
+        <div class="item-row">
+          <div><strong>${escapeHtml(s.day)}</strong> (${escapeHtml(s.time)}) — ${escapeHtml(s.title)}</div>
+          <button class="btn-danger" onclick="deleteItem('schedule', ${i})">Διαγραφή</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-news-list').innerHTML = parishData.news.map((n, i) => `
+        <div class="item-row">
+          <div><strong>${escapeHtml(n.title)}</strong> <small>(${escapeHtml(n.tag)})</small></div>
+          <button class="btn-danger" onclick="deleteItem('news', ${i})">Διαγραφή</button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-churches-list').innerHTML = parishData.churches.map((ch, i) => `
+        <div class="item-row">
+          <div><strong>${escapeHtml(ch.name)}</strong></div>
+          <button class="btn-danger" onclick="deleteItem('churches', ${i})">Διαγραφή</button>
+        </div>
+      `).join('');
+
+      const sacList = document.getElementById('admin-sacraments-list');
+      sacList.innerHTML = parishData.sacraments.length === 0
+        ? '<p style="color:var(--ink-muted);">Δεν υπάρχουν καταχωρημένα αιτήματα μυστηρίων.</p>'
+        : parishData.sacraments.map((r, i) => `
+          <div class="item-row" style="flex-direction:column; align-items:flex-start;">
+            <div><strong>${escapeHtml(r.type)}</strong> — ${escapeHtml(r.date)} (${escapeHtml(r.time || '-')})</div>
+            <div>Ναός: ${escapeHtml(r.church)} | Ενδιαφερόμενος: <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.phone)})</div>
+            ${r.notes ? `<div style="font-size:0.88rem; color:var(--ink-muted);">Σημ.: ${escapeHtml(r.notes)}</div>` : ''}
+            <button class="btn-danger" style="margin-top:6px;" onclick="deleteItem('sacraments', ${i})">Ολοκλήρωση / Διαγραφή</button>
+          </div>
+        `).join('');
+
+      const dipList = document.getElementById('admin-diptycha-list');
+      dipList.innerHTML = parishData.diptycha.length === 0
+        ? '<p style="color:var(--ink-muted);">Δεν υπάρχουν καταχωρημένα ονόματα.</p>'
+        : parishData.diptycha.map((d, i) => `
+          <div class="item-row" style="flex-direction:column; align-items:flex-start;">
+            <div><strong>Υπέρ Υγείας:</strong> ${escapeHtml(d.living || '-')}</div>
+            <div><strong>Υπέρ Αναπαύσεως:</strong> ${escapeHtml(d.departed || '-')}</div>
+            <button class="btn-danger" style="margin-top:6px;" onclick="deleteItem('diptycha', ${i})">Διαγραφή</button>
+          </div>
+        `).join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // --- ACTIONS ---
+    function filterChurches(cat, btn) {
+      currentChurchFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAll();
+    }
+
+    function toggleAdminPanel() {
+      const panel = document.getElementById('adminPanel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        panel.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function addSchedule() {
+      const day = document.getElementById('sch-day').value.trim();
+      const time = document.getElementById('sch-time').value.trim();
+      const title = document.getElementById('sch-title').value.trim();
+      const church = document.getElementById('sch-church').value.trim();
+      if (!day || !title) return alert('Συμπληρώστε τουλάχιστον Ημέρα και Ακολουθία.');
+      parishData.schedule.push({ day, time, title, church });
+      document.getElementById('sch-day').value = '';
+      document.getElementById('sch-time').value = '';
+      document.getElementById('sch-title').value = '';
+      saveParishData();
+    }
+
+    function addNews() {
+      const title = document.getElementById('news-title').value.trim();
+      const tag = document.getElementById('news-tag').value;
+      const date = document.getElementById('news-date').value.trim() || 'Νέα Ανακοίνωση';
+      const body = document.getElementById('news-body').value.trim();
+      if (!title || !body) return alert('Συμπληρώστε τίτλο και κείμενο.');
+      parishData.news.unshift({ title, tag, date, body });
+      document.getElementById('news-title').value = '';
+      document.getElementById('news-date').value = '';
+      document.getElementById('news-body').value = '';
+      saveParishData();
+    }
+
+    function addChurch() {
+      const name = document.getElementById('ch-name').value.trim();
+      const cat = document.getElementById('ch-cat').value;
+      const desc = document.getElementById('ch-desc').value.trim();
+      if (!name || !desc) return alert('Συμπληρώστε ονομασία και περιγραφή.');
+      parishData.churches.push({ name, cat, desc });
+      document.getElementById('ch-name').value = '';
+      document.getElementById('ch-desc').value = '';
+      saveParishData();
+    }
+
+    function deleteItem(collection, index) {
+      parishData[collection].splice(index, 1);
+      saveParishData();
+    }
+
+    function saveContactConfig() {
+      parishData.contact.priest = document.getElementById('cfg-priest').value.trim();
+      parishData.contact.phone = document.getElementById('cfg-phone').value.trim();
+      parishData.contact.address = document.getElementById('cfg-address').value.trim();
+      parishData.contact.email = document.getElementById('cfg-email').value.trim();
+      saveParishData();
+      alert('Τα στοιχεία ενημερώθηκαν επιτυχώς!');
+    }
+
+    function submitSacrament(e) {
+      e.preventDefault();
+      const entry = {
+        type: document.getElementById('sac-type').value,
+        church: document.getElementById('sac-church').value,
+        date: document.getElementById('sac-date').value,
+        time: document.getElementById('sac-time').value,
+        name: document.getElementById('sac-name').value.trim(),
+        phone: document.getElementById('sac-phone').value.trim(),
+        notes: document.getElementById('sac-notes').value.trim()
+      };
+      parishData.sacraments.unshift(entry);
+      saveParishData();
+      document.getElementById('sac-success').style.display = 'block';
+    }
+
+    function sendSacramentSMS() {
+      const type = document.getElementById('sac-type').value;
+      const church = document.getElementById('sac-church').value;
+      const date = document.getElementById('sac-date').value || '(χωρίς ημ/νία)';
+      const name = document.getElementById('sac-name').value.trim() || 'Ενορίτης';
+      const phone = document.getElementById('sac-phone').value.trim();
+      const cleanTel = parishData.contact.phone.replace(/\s+/g, '');
+      const msg = encodeURIComponent(`Ευλογείτε πάτερ, αίτημα για ${type} στον ${church}, ημ/νία ${date}. Ονομ/μο: ${name} ${phone ? '(' + phone + ')' : ''}`);
+      window.location.href = `sms:+30${cleanTel}?body=${msg}`;
+    }
+
+    function submitDiptychon(e) {
+      e.preventDefault();
+      const living = document.getElementById('dip-living').value.trim();
+      const departed = document.getElementById('dip-departed').value.trim();
+      if (!living && !departed) return alert('Παρακαλούμε γράψτε τουλάχιστον ένα όνομα.');
+      parishData.diptycha.unshift({ living, departed });
+      saveParishData();
+      document.getElementById('dip-living').value = '';
+      document.getElementById('dip-departed').value = '';
+      document.getElementById('dip-success').style.display = 'block';
+    }
+
+    // --- EXPORT STANDALONE INDEX.HTML FOR FREE HOSTING ---
+    function exportUpdatedHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      const adminEl = clone.querySelector('#adminPanel');
+      if (adminEl) adminEl.classList.remove('open');
+      const seedEl = clone.querySelector('#parish-data-seed');
+      if (seedEl) {
+        seedEl.textContent = JSON.stringify(parishData, null, 2);
+      }
+      const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Init
+    loadParishData();
+    renderEortologio();
+    renderAll();
+  </script>
+</body>
+</html>
